@@ -49,7 +49,11 @@ body{
   width:50%;
 }
 
+/* Photo wall size. Phones get a wider, shorter wall so each tile is a readable size and shape
+   (about 2:3) instead of a thin 150x400 px sliver. */
 .part-1{
+  --wall-w: 200vw;
+  --wall-h: 200vh;
   width: 100%;
   height: 100vh;
   height: 100svh; /* phones: ignore the address bar showing and hiding, so the pin does not jump */
@@ -70,8 +74,8 @@ body{
   align-items: start;
   justify-content: center;
   gap: 3vw;
-  width: 200vw;
-  height: 200vh;
+  width: var(--wall-w);
+  height: var(--wall-h);
   background-color: #000;
   will-change: transform;
 }
@@ -80,20 +84,34 @@ body{
   display: flex;
   flex-direction: column;
   gap: 3vh;
-  width: calc(200vw/5);
+  width: calc((var(--wall-w) - 12vw) / 5); /* 5 columns, 4 gaps of 3vw */
   height: 100%;
   will-change: transform;
 }
 
 .img-div{
+  flex: 1 1 0;      /* 4 tiles share the column height evenly */
+  min-height: 0;
   width: 100%;
-  height: calc(100%/4);
   border-radius: 10px;
   overflow: hidden;
+  background-color: #111117;
 }
 
+/* Fill the whole tile, whatever its shape, instead of a strip at the top. */
 .img-div img{
+  display: block;
   width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 767px){
+  .part-1{
+    --wall-w: 330vw;
+    --wall-h: 165vh;
+  }
+  .img-div{ border-radius: 8px; }
 }
 
 #row-div-2{
@@ -140,6 +158,7 @@ body{
   align-items: center;
   gap: 1vh;
   color: #fff;
+  text-shadow: 0 1px 8px rgba(0,0,0,0.8); /* readable over the photos before the wall dims */
 }
 
 .scroll-down h3{

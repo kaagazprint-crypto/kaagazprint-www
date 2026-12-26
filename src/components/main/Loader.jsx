@@ -15,6 +15,7 @@ const Loader = () => {
 
     useGSAP(() => {
         const mm = gsap.matchMedia();
+        const wallWidth = () => box.current.querySelector(".rotate-div").offsetWidth;
 
         // Full intro: the section pins for a little over one screen of scrolling while the photo wall
         // tilts, the columns slide past each other and the name fades in. Tied to the scrollbar (scrub),
@@ -35,10 +36,11 @@ const Loader = () => {
 
             tl.to(".rotate-div", { rotate: -15, scale: 0.8 }, "a")
               // Columns move with transforms (not margins) so the browser does not redo layout every frame.
-              .to("#row-div-2", { y: "-16vw" }, "a")
-              .to("#row-div-3", { y: "-24vw" }, "a")
-              .to("#row-div-4", { y: "-32vw" }, "a")
-              .to("#row-div-5", { y: "-30vw" }, "a")
+              // Distances are shares of the wall width, so the slide looks the same on phones (wider wall).
+              .to("#row-div-2", { y: () => -0.08 * wallWidth() }, "a")
+              .to("#row-div-3", { y: () => -0.12 * wallWidth() }, "a")
+              .to("#row-div-4", { y: () => -0.16 * wallWidth() }, "a")
+              .to("#row-div-5", { y: () => -0.15 * wallWidth() }, "a")
               .to(".overlay-div", { backgroundColor: "rgba(0,0,0,0.7)" }, "a")
               .to(".scrolling", { width: "100%" }, "a")
               .fromTo(".overlay-div h1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
