@@ -41,16 +41,16 @@ const Loader = () => {
               .to("#row-div-3", { y: () => -0.12 * wallWidth() }, "a")
               .to("#row-div-4", { y: () => -0.16 * wallWidth() }, "a")
               .to("#row-div-5", { y: () => -0.15 * wallWidth() }, "a")
-              .to(".overlay-div", { backgroundColor: "rgba(0,0,0,0.7)" }, "a")
+              .to(".overlay-div", { backgroundColor: "rgba(0,0,0,0.72)" }, "a")
               .to(".scrolling", { width: "100%" }, "a")
-              .fromTo(".overlay-div h1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
+              // The name is visible from the first frame; on scroll it grows a little as the wall falls back.
+              .fromTo(".brand-block", { scale: 1 }, { scale: 1.12 }, "a")
               .to(".scroll-down", { opacity: 0, duration: 0.2 }, 0.8);
         });
 
         // Reduced motion: no pinning or movement, just the dimmed wall with the name on it.
         mm.add("(prefers-reduced-motion: reduce)", () => {
             gsap.set(".overlay-div", { backgroundColor: "rgba(0,0,0,0.7)" });
-            gsap.set(".overlay-div h1", { opacity: 1 });
             gsap.set(".scroll-down", { opacity: 0 });
         });
 
@@ -133,9 +133,12 @@ return (
           </div>
         </div>
         <div className="overlay-div ">
-          <h1 className="md:text-6xl text-4xl font-semibold">
-            Kaagaz<span className="text-[#D81B8A]">Print</span>
-          </h1>
+          <div className="brand-block">
+            <h1 className="text-5xl md:text-7xl font-semibold leading-tight">
+              Kaagaz<span className="text-[#D81B8A]">Print</span>
+            </h1>
+            <p className="text-base md:text-2xl font-medium text-gray-200">Print documents anytime, anywhere</p>
+          </div>
           <div className="scroll-down">
             <h3 className=" md:text-xl text-sm">SCROLL DOWN</h3>
             <div className="scroll-p sm:w-[6vw] w-[17vw]">
