@@ -1,0 +1,116 @@
+{
+  "_note": "The one copy of the KaagazPrint terms. Shown at app.kaagazprint.com/terms and www.kaagazprint.com/terms. Edit here, then copy this file to the main site repo (kaagazprint: src/content/terms.json).",
+  "title": "Terms & Conditions",
+  "updated": "26 December 2026",
+  "intro": "These terms apply to everyone who visits kaagazprint.com, uses the KaagazPrint app or places a print order with us. Please read them before you order.",
+  "sections": [
+    {
+      "id": "acceptance",
+      "heading": "Acceptance of terms",
+      "paragraphs": [
+        "By visiting the KaagazPrint website or app, or by placing an order, you agree to these terms. Together with our Privacy Policy, Refund Policy and Shipping Policy they form a binding agreement between you and KaagazPrint. If you do not agree, please do not use our services.",
+        "These terms are published in accordance with the Information Technology Act, 2000 and the rules made under it. In these terms, \"you\" means anyone visiting, browsing or using KaagazPrint, and \"we\" or \"us\" means KaagazPrint."
+      ]
+    },
+    {
+      "id": "eligibility",
+      "heading": "Who can use KaagazPrint",
+      "paragraphs": [
+        "You must be able to form a legally binding contract to place orders. If you are under 18, you may use KaagazPrint only under the supervision of a parent or legal guardian who agrees to these terms.",
+        "Individuals and organisations (schools, offices, businesses) may both order. We may refuse or end a registration if the eligibility rules are not met, if we have reason to believe they are being broken, or if these terms are breached."
+      ]
+    },
+    {
+      "id": "accounts",
+      "heading": "Your account",
+      "paragraphs": [
+        "You sign in with your mobile number, verified with a one-time code, or with another sign-in method we offer. Keep your phone and sign-in details secure: you are responsible for orders and activity under your account.",
+        "Keep your name, phone number and addresses accurate. You can correct them yourself in your account, or ask us to by writing to info@kaagazprint.com."
+      ]
+    },
+    {
+      "id": "licence",
+      "heading": "Use of the website and app",
+      "paragraphs": [
+        "We give you a limited, personal, non-transferable and revocable licence to use the KaagazPrint website and app to place and manage your own orders.",
+        "You may not copy, resell or commercially exploit the website, the app or their content; scrape prices or listings with robots or other data-gathering tools; frame our pages; or use our name or trademarks without our written permission.",
+        "All content, software and design of the website and app belong to KaagazPrint or its licensors and are protected by intellectual property laws. We may change, suspend or discontinue any part of the service, and may withdraw your access if you break these terms."
+      ]
+    },
+    {
+      "id": "printing",
+      "heading": "Printing service and your documents",
+      "paragraphs": [
+        "To print, you upload your documents in a printable format (for example PDF, Word or images) and choose your print options."
+      ],
+      "bullets": [
+        "You confirm that you own the content you upload or have permission to print it, and that it is lawful. Do not upload illegal, infringing, obscene or otherwise prohibited material; we may refuse to print it and may report unlawful content as the law requires.",
+        "You allow us to use your files only to prepare, print and deliver your order and to handle any complaint about it.",
+        "Files are stored securely and deleted automatically 30 days after the order is completed or cancelled, unless you choose to keep them for reprints. We protect your files carefully, but no online service can guarantee complete confidentiality, so think twice before uploading highly sensitive documents.",
+        "We print what you approved: the files, page selection and options shown before you pay. Please check them carefully."
+      ]
+    },
+    {
+      "id": "orders-pricing",
+      "heading": "Orders, pricing and payment",
+      "bullets": [
+        "The price for your order is calculated from your files and options and shown before you pay. It includes any delivery charge and applicable taxes, with no hidden fees.",
+        "Payment is made in advance, online. Production starts after payment.",
+        "Prices may change for new orders, for example when paper or other costs change. If we find a pricing error on an order you have already placed, we will tell you and ask for your confirmation before going ahead, or cancel it with a full refund.",
+        "An order may be subject to a minimum value or quantity limits shown when you order."
+      ]
+    },
+    {
+      "id": "cancellation",
+      "heading": "Order cancellation",
+      "paragraphs": [
+        "You can cancel an order yourself until printing starts (while it shows as Placed or Confirmed). Once printing has started, the order cannot be cancelled or changed.",
+        "If an order is cancelled, any amount paid is refunded to the original payment method. We start the refund within 48 to 72 hours; your bank or payment provider may take a few more working days to credit it. See our Refund Policy for details.",
+        "We may cancel an order if we suspect fraud, if the order breaks these terms or the law, if required materials are unavailable, or for reasons beyond our control such as delivery problems. In those cases we refund what you paid."
+      ]
+    },
+    {
+      "id": "quality",
+      "heading": "Print quality and complaints",
+      "paragraphs": [
+        "Printed colours can differ slightly from what you see on screen because of screen settings, paper and the printing process. Minor variation is normal and not a defect.",
+        "If your prints are defective, tell us within 24 hours of delivery or pickup, with your order number and photos of the problem. We will review it and, if the fault is ours, reprint or refund the affected pages."
+      ]
+    },
+    {
+      "id": "liability",
+      "heading": "Limitation of liability",
+      "paragraphs": [
+        "To the extent the law allows, our total liability for any order is limited to the amount you paid for that order, and we are not liable for indirect or consequential losses. Nothing in these terms limits liability that cannot be limited by law."
+      ]
+    },
+    {
+      "id": "termination",
+      "heading": "Suspension and termination",
+      "paragraphs": [
+        "We may suspend or close an account for breach of these terms, fraud or misuse of the service. You may stop using KaagazPrint at any time and can ask us to close your account by writing to info@kaagazprint.com."
+      ]
+    },
+    {
+      "id": "changes",
+      "heading": "Changes to these terms",
+      "paragraphs": [
+        "We may update these terms from time to time. The date at the top shows the latest version. Changes apply from the time they are published and do not affect orders already placed."
+      ]
+    },
+    {
+      "id": "law",
+      "heading": "Governing law",
+      "paragraphs": [
+        "These terms are governed by the laws of India. Any dispute will be handled by the courts at Rohtak, Haryana."
+      ]
+    },
+    {
+      "id": "contact",
+      "heading": "Contact us",
+      "paragraphs": [
+        "Questions about these terms, or need to correct your details? Write to info@kaagazprint.com or use the contact page."
+      ]
+    }
+  ]
+}

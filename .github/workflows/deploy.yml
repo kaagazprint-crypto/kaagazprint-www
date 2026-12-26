@@ -1,0 +1,73 @@
+# Push to main -> build the site -> copy it to the AWS server, where Caddy serves it at www.kaagazprint.com.
+# kaagazprint.com (no www) redirects to www. Nothing restarts: Caddy serves the new files straight away.
+#
+# Secrets (Settings -> Secrets and variables -> Actions), the same values as the server repo:
+#   EC2_HOST      Elastic IP of the server
+#   EC2_SSH_KEY   private key for the ubuntu user
+# Optional variable: VITE_APP_URL (defaults to https://app.kaagazprint.com)
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-site
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_APP_URL: ${{ vars.VITE_APP_URL }}
+
+      - name: Check secrets
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          missing=""
+          for k in EC2_HOST EC2_SSH_KEY; do [ -n "${!k}" ] || missing="$missing $k"; done
+          if [ -n "$missing" ]; then echo "::error::Missing repository secrets:$missing"; exit 1; fi
+
+      - name: Copy to server
+        env:
+          EC2_HOST: ${{ secrets.EC2_HOST }}
+          EC2_SSH_KEY: ${{ secrets.EC2_SSH_KEY }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$EC2_SSH_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          printf 'Host *\n  IdentityFile ~/.ssh/id_deploy\n  ServerAliveInterval 30\n' > ~/.ssh/config
+          ssh-keyscan -T 20 -H "$EC2_HOST" >> ~/.ssh/known_hosts
+          HOST="ubuntu@$EC2_HOST"
+          # Docker creates a missing bind-mount folder as root, so make sure ubuntu owns it.
+          ssh "$HOST" 'sudo mkdir -p ~/kaagazprint/site && sudo chown ubuntu:ubuntu ~/kaagazprint/site'
+          # Files are updated in place (Caddy has this folder mounted). --delay-updates swaps the new
+          # files in at the end, so visitors never get a new index.html pointing at assets not yet copied.
+          rsync -rlz --delete --delay-updates --chmod=D755,F644 dist/ "$HOST:kaagazprint/site/"
+
+      - name: Check the live site
+        run: |
+          for i in 1 2 3 4 5; do
+            if curl -fsS -o /dev/null https://www.kaagazprint.com/terms; then echo "www.kaagazprint.com is up"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::www.kaagazprint.com did not answer. If DNS still points at the old host, that is expected."

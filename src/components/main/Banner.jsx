@@ -1,56 +1,39 @@
-import { FaDownload } from "react-icons/fa6";
+import { FiUploadCloud } from "react-icons/fi";
 import print3 from "../../assets/home-printer-based-toner.jpg";
 import Typewriter from "typewriter-effect";
-
+import { ORDERS_URL, PRINT_URL } from "../../config";
 
 const Banner = () => {
   return (
-    <div className="  bg-[#fff]  h-auto md:text-wrap w-screen border-b-2 flex flex-col md:flex-row items-center justify-between  p-14  pt-32 md:p-36">
-      <div
-        className="left flex flex-col md:font-light w-full md:w-[50%]"
-      >
-        <div
-          className="w-60 bg-white shadow-md h-10  md:text-justify font-semibold object-fit  rounded-full text-center flex items-center justify-center gap-1 text-black"
-        >
-          <span className="text-center text-2xl font-bold text-red-400">_</span>{" "}
+    <div className="kp-section border-b border-white/10 flex flex-col md:flex-row items-center justify-between gap-10 px-6 pt-28 pb-16 md:px-20 md:pt-36 md:pb-24">
+      <div className="flex flex-col w-full md:w-1/2">
+        <span className="kp-pill self-start">
+          <span className="h-2 w-2 rounded-full bg-brand" aria-hidden="true"></span>
           Digital Printing Services
-        </div>
-        <div className="text text-4xl flex flex-col md:text-7xl mt-7 capitalize font-semibold text-black">
-          <h1>Print Documents </h1>
-          <h1>
-            <Typewriter
-              options={{
-                strings: ["Anytime", "Anywhere"],
-                autoStart: true,
-                loop: true,
-              }}
-            />
-          </h1>
-        </div>
-        <div>
-          <p className="mt-7 md:ml-4 text-base md:text-lg text-black">
-            Print Documents Anytime, Anywhere
-            <br />
-            Delivering quality and affordability.
-          </p>
-        </div>
-        <div className="relative mt-16 w-60 cursor-pointer ">
-          <div className="upper flex gap-3 w-52  md:w-60 text-[2.5vh] font-semibold bg-white rounded-full text-center items-center justify-center text-black mb-2 -mt-10 md:mt-6">
-            Start Printing <FaDownload />
-          </div>
-          <div className="lower hover:scale-50  bg-purple-500  rounded-full -z-10 w-[100%]">
-            {" "}
+        </span>
+        <div className="text-4xl md:text-7xl mt-7 font-semibold text-white">
+          <h1>Print Documents</h1>
+          <div className="text-brand">
+            <Typewriter options={{ strings: ["Anytime", "Anywhere"], autoStart: true, loop: true }} />
           </div>
         </div>
+        <p className="mt-6 text-base md:text-lg text-gray-400 max-w-md">
+          Upload your files, choose how you want them printed, and collect them from our shop or get them delivered.
+        </p>
+        <div className="mt-10 flex flex-wrap gap-3">
+          <a href={PRINT_URL} className="kp-btn-primary">
+            <FiUploadCloud aria-hidden="true" /> Upload &amp; Start Printing
+          </a>
+          <a href={ORDERS_URL} className="kp-btn-ghost">Track my order</a>
+        </div>
+        <p className="mt-4 text-sm text-gray-500">No account needed to start. You sign in with your mobile number when you place the order.</p>
       </div>
-      <div className=" w-full md:w-[50%]  md:mb-7  md:mt-0">
-        <div className=" w-full  relative flex items-center justify-center">
-          <img
-            src={print3}
-            className="min-w-[12rem] md:min-w-72 border-8 shadow-lg object-fit border-white"
-            alt="Print Example"
-          />
-        </div>
+      <div className="w-full md:w-1/2 flex items-center justify-center">
+        <img
+          src={print3}
+          className="w-full max-w-md rounded-2xl border border-white/10 shadow-2xl object-cover"
+          alt="Printer printing a document"
+        />
       </div>
     </div>
   );

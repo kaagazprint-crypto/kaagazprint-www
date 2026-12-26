@@ -11,7 +11,7 @@ const Main = () => {
     }
   };
   return (
-    <div className='w-screen h-screen'>
+    <div className='w-full'>
       <Navbar scrollToSection={scrollToSection}/>
       <Loader />
       <Home />
