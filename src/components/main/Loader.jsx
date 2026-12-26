@@ -2,8 +2,7 @@ import { useRef } from 'react'
 import gsap from "gsap"
 import { useGSAP } from "@gsap/react"
 import ScrollTrigger from 'gsap/ScrollTrigger'
-gsap.registerPlugin(useGSAP);
-gsap.registerPlugin(ScrollTrigger);
+gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 
 import pic1 from "../../assets/Loader/pic1.jpg"
@@ -15,50 +14,48 @@ const Loader = () => {
     const box = useRef(null);
 
     useGSAP(() => {
-        var tl = gsap.timeline({
-            ScrollTrigger: {
-                trigger: ".part-1",
-                start: "50% 50%",
-                end: "140% 40%",
-                scrub: true,
-                markers:true,
-                pin: true,
-                
-            }
-        })
+        const mm = gsap.matchMedia();
 
-        tl.to(".rotate-div", {
-            rotate: -15,
-            scale: 0.8,
-        }, 'a')
-        tl.to("#row-div-2", {
-            marginTop: "5%"
-        }, 'a')
-        tl.to("#row-div-3", {
-            marginTop: "-2%"
-        }, 'a')
-        tl.to("#row-div-4", {
-            marginTop: "-8%"
-        }, 'a')
-        tl.to("#row-div-5", {
-            marginTop: "-10%"
-        }, 'a')
-        tl.to(".overlay-div h1", {
-            opacity: "1",
-            delay: 0.2,
-        }, 'a')
-        tl.to(".overlay-div", {
-            backgroundColor: "#000000b4",
-        }, 'a')
-        tl.to(".scrolling", {
-            width: "100%",
-        }, 'a')
+        // Full intro: the section pins for a little over one screen of scrolling while the photo wall
+        // tilts, the columns slide past each other and the name fades in. Tied to the scrollbar (scrub),
+        // so scrolling back up plays it in reverse.
+        mm.add("(prefers-reduced-motion: no-preference)", () => {
+            const tl = gsap.timeline({
+                defaults: { ease: "none" },
+                scrollTrigger: {
+                    trigger: ".part-1",
+                    start: "top top",
+                    end: "+=120%",
+                    scrub: 0.8,
+                    pin: true,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true,
+                },
+            });
 
-     
+            tl.to(".rotate-div", { rotate: -15, scale: 0.8 }, "a")
+              // Columns move with transforms (not margins) so the browser does not redo layout every frame.
+              .to("#row-div-2", { y: "-16vw" }, "a")
+              .to("#row-div-3", { y: "-24vw" }, "a")
+              .to("#row-div-4", { y: "-32vw" }, "a")
+              .to("#row-div-5", { y: "-30vw" }, "a")
+              .to(".overlay-div", { backgroundColor: "rgba(0,0,0,0.7)" }, "a")
+              .to(".scrolling", { width: "100%" }, "a")
+              .fromTo(".overlay-div h1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6 }, 0.25)
+              .to(".scroll-down", { opacity: 0, duration: 0.2 }, 0.8);
+        });
 
-    }, { scope : box })
+        // Reduced motion: no pinning or movement, just the dimmed wall with the name on it.
+        mm.add("(prefers-reduced-motion: reduce)", () => {
+            gsap.set(".overlay-div", { backgroundColor: "rgba(0,0,0,0.7)" });
+            gsap.set(".overlay-div h1", { opacity: 1 });
+            gsap.set(".scroll-down", { opacity: 0 });
+        });
+
+        return () => mm.revert();
+    }, { scope: box })
 return (
-  <div id="main" className="z-50  " ref={box}>
+  <div id="main" className="relative" ref={box}>
     <div className="part-1 ">
       <div className="content-part-1">
         <div className="rotate-div">
@@ -134,8 +131,8 @@ return (
           </div>
         </div>
         <div className="overlay-div ">
-          <h1 className="md:text-6xl text-3xl">
-            Kaagaz<span className="text-gray-500">Print</span>
+          <h1 className="md:text-6xl text-4xl font-semibold">
+            Kaagaz<span className="text-[#D81B8A]">Print</span>
           </h1>
           <div className="scroll-down">
             <h3 className=" md:text-xl text-sm">SCROLL DOWN</h3>
