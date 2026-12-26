@@ -248,3 +248,14 @@ body{
 ::selection{
   color: #EC4899;
 }
+/* "4 simple steps" phone demo */
+@keyframes kp-step-progress { from { width: 0; } to { width: 100%; } }
+.kp-step-progress { animation: kp-step-progress linear forwards; }
+
+/* A page sliding out of the printer on the tracking screen. */
+@keyframes kp-paper { 0% { transform: translateY(-6px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(14px); opacity: 1; } }
+.kp-paper { animation: kp-paper 1.8s ease-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kp-paper, .kp-step-progress { animation: none; }
+}
